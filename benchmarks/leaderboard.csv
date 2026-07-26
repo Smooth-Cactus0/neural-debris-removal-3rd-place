@@ -1,0 +1,13 @@
+submission,file,base_model,transform,detections,public_lb_macadd
+1,submission_1_distill_unlearn_runC.csv,C,raw,1404,169.3592
+2,submission_2_distill_unlearn_runD_aggressive.csv,D,raw,1170,155.3521
+3,submission_3_concept_unlearn_F2.csv,F2,raw,758,159.7469
+4,submission_4_concept_unlearn_F3_mild.csv,F3,raw,854,146.1265
+5,submission_5_concept_retention_F4.csv,F4,raw,1019,157.9992
+6,submission_6_F3_boost115.csv,F3,uniform confidence x1.15,854,143.9542
+7,submission_7_F3_longmax_safe.csv,F3,length-banded boost 1.15/1.25/2.0,854,145.6680
+8,submission_8_F3_recover_aggressive.csv,F3,length-banded boost 1.35/1.55/2.0,854,148.5240
+9,submission_9_consensus_smart.csv,F2+F3+F4,consensus>=2 + clean-matched confidence,830,143.6582
+10,submission_10_consensus_f3boost.csv,F2+F3+F4,consensus>=2 + x1.15,840,145.1347
+11,submission_11_fleet_wbf_localization.csv,6-model fleet,consensus>=4 + weighted box fusion,817,
+12,submission_12_fleet_consensus_smart.csv,6-model fleet,consensus>=4 + clean-matched confidence,819,

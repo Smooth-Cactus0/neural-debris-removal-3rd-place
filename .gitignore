@@ -1,0 +1,38 @@
+# competition data — never redistributed from this repo
+neural-debris-removal-in-streak-detection-models/
+unlearn_set/
+test_set/
+poisoned_model/
+*.png.zip
+sample_submission.csv
+
+# model weights and training output (145 MB per checkpoint)
+runs/
+*.pth
+*.pt
+*.ckpt
+
+# environments
+.venv*/
+venv/
+env/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# scratch / temp artefacts written next to the code
+_tmp*
+*.tmp
+out/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# note: figures/*.png and figures/*.svg ARE tracked (they are the write-up),
+# as are submissions/*.csv and benchmarks/*.json

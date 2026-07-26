@@ -1,0 +1,20 @@
+# Training / inference (CUDA 12.1). Install torch first, from the PyTorch index:
+#   pip install torch==2.3.1+cu121 torchvision==0.18.1+cu121 \
+#       --index-url https://download.pytorch.org/whl/cu121
+#
+# then detectron2, from a prebuilt wheel matching that torch (no compiler needed,
+# including on Windows). --prerelease=allow is required for a pinned dev version of
+# black in its metadata:
+#   pip install --prerelease=allow "detectron2==0.6+pt2.3.1cu121" \
+#       -f https://miropsota.github.io/torch_packages_builder/detectron2/
+#
+# then the rest:
+torch==2.3.1
+torchvision==0.18.1
+numpy==1.26.4            # detectron2 0.6 is not numpy 2.x compatible
+pillow==9.5.0            # Image.LINEAR was removed in pillow 10, detectron2 0.6 needs it
+setuptools<81            # detectron2 0.6 imports pkg_resources
+opencv-python-headless==4.10.0.84
+pycocotools==2.0.8
+tqdm==4.69.0
+matplotlib==3.9.4        # figures only
