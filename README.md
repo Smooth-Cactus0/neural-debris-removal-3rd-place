@@ -275,6 +275,31 @@ scripts/      figure generation and repo tooling
   run, the length-banded boost regression, the ensemble that did not help, and where the
   local proxy misled us.
 
+## Citation
+
+The competition:
+
+> Agata Kaczmarek, Evridiki Ntagiou, Jakub Grzywaczewski, Krzysztof Kotowski, Michał Drzał,
+> and Ramez Shendy. *Neural Debris Removal in Streak Detection Models.*
+> https://kaggle.com/competitions/neural-debris-removal-in-streak-detection-models, 2026. Kaggle.
+
+```bibtex
+@misc{neural-debris-removal-in-streak-detection-models,
+  author = {Agata Kaczmarek and Evridiki Ntagiou and Jakub Grzywaczewski and
+            Krzysztof Kotowski and Micha{\l} Drza{\l} and Ramez Shendy},
+  title  = {Neural Debris Removal in Streak Detection Models},
+  year   = {2026},
+  howpublished = {\url{https://kaggle.com/competitions/neural-debris-removal-in-streak-detection-models}},
+  note   = {Kaggle}
+}
+```
+
+The dataset was generated with support from the ESA SYNDAQ project (Synthetic Data
+Generation & Qualification), carried out by Solenix (prime), Telespazio and Fondazione
+Bruno Kessler. The competition is part of the *Secure Your AI* series following the
+[Assurance for Space Domain AI Applications](https://assurance-ai.space-codev.org/)
+project and its Catalogue of Security Risks for AI Applications in Space.
+
 ## Notes on rules and data
 
 * The test set was used only to generate predictions and to *analyse* those predictions
@@ -283,5 +308,4 @@ scripts/      figure generation and repo tooling
 * The illustrative crops in `figures/` are small excerpts shown for the write-up; the
   dataset itself is not redistributed. Imagery © the competition organisers (generated
   under the ESA SYNDAQ project).
-* Code is MIT licensed — see [LICENSE](LICENSE). Update the copyright line before
-  publishing if you want your name on it.
+* Code in this repository is MIT licensed — see [LICENSE](LICENSE).
