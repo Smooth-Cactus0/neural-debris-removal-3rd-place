@@ -1,8 +1,12 @@
 # Experiment log
 
-Six working days, twelve submissions. Written in order, including the wrong turns, because
-the leaderboard feedback loop *is* the method here — with no clean model to validate
-against, each score was the only ground truth available.
+Six working days and twelve submissions — the final phase of the entry, and the phase that
+produced the best score. Earlier submissions explored other approaches and are outside the
+scope of this log.
+
+Written in order, including the wrong turns, because the leaderboard feedback loop *is* the
+method here — with no clean model to validate against, each score was the only ground truth
+available.
 
 Compute: a laptop RTX A2000 (8 GB) throughout; from day 4 also a shared RTX A6000 (48 GB),
 which trained the same recipe in ~12 minutes instead of ~2.5 hours.

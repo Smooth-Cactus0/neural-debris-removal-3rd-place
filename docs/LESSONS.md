@@ -1,8 +1,8 @@
 # Lessons — mostly from the things that did not work
 
-Seven of the twelve submissions were worse than the one before. Each of those is a
-measurement of the metric's shape, so they are documented here in as much detail as the
-wins.
+Five of the ten scored submissions covered here came back worse than the one before them.
+Each of those is a measurement of the metric's shape, so they are documented in as much
+detail as the wins.
 
 ---
 

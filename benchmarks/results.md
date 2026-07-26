@@ -51,7 +51,10 @@ Two entries deserve attention:
   clearest evidence that our local proxies were directionally useful but not
   sufficient.
 
-## Every submission
+## The twelve submissions covered here
+
+These are the final twelve submissions of the entry — the ones this repository documents.
+Earlier submissions, exploring other approaches, are not included.
 
 | # | file | built from | change | Public LB |
 |---|---|---|---|---|
@@ -68,10 +71,10 @@ Two entries deserve attention:
 | 11 | `submission_11_fleet_wbf_localization.csv` | 6-model fleet | consensus ≥4 + weighted box fusion | not reported to us |
 | 12 | `submission_12_fleet_consensus_smart.csv` | 6-model fleet | consensus ≥4 + clean-matched confidence | not reported to us |
 
-Best reported public score: **143.6582** (submission 9). Final standing on the
-public leaderboard: **3rd**. Submissions 11 and 12 were made after the last scores
-we recorded, and the private leaderboard had not been published when this repo was
-written — so neither is included in any claim above.
+Best reported public score among these: **143.6582** (submission 9). Final standing on the
+public leaderboard: **3rd**. Submissions 11 and 12 were made after the last scores recorded
+here, and the private leaderboard had not been published when this repo was written — so
+neither is included in any claim above.
 
 ## The confidence-calibration sweep
 

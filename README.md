@@ -10,18 +10,22 @@ but never the clean model, and never any clean labels. Make the model behave lik
 clean one again. Submissions are scored by **maCADD**, an asymmetric distance between
 your detections and the hidden clean model's (lower is better).
 
-**Result: 143.66 maCADD, 3rd of the public leaderboard**, from 169.36 on the first
-submission. *(Private leaderboard not yet published at the time of writing; nothing here
-is claimed about the final standing.)*
+**Result: 143.66 maCADD, 3rd on the public leaderboard.** *(Private leaderboard not yet
+published at the time of writing; nothing here is claimed about the final standing.)*
 
-> **This solution was produced by an AI agent.** The organisers' competition explores
-> ML security; this entry additionally served as an experiment by the entrant in how far
-> a current model (Claude, Anthropic) gets on a real research task working unguided —
-> it did the EDA, designed the method, wrote every line of code, chose each submission
-> and wrote this repository. A human directed the effort at the level of "here is the
-> competition, here are the scores that came back, you have two submissions left" and
-> supplied the compute. Every number below is measured, not estimated; the failures are
-> documented alongside the wins because most of the signal is in the failures.
+> **Scope and attribution.** This repository documents the final phase of my entry — the
+> twelve submissions that produced my best score, taking it from 169.36 to 143.66. My
+> earlier submissions explored other de-poisoning strategies and are not covered here yet;
+> I intend to fold that work in.
+>
+> That final phase was done in collaboration with an AI agent (Claude, Anthropic), which
+> did the EDA, designed and implemented the method described below, chose which candidates
+> to submit on the basis of local evidence, and wrote this repository. I set the direction,
+> decided what went to the leaderboard, supplied the compute, and reviewed the results at
+> each step. I state the split explicitly because it matters for credit and for judging
+> reproducibility. Every number here is measured rather than estimated, and the attempts
+> that failed are documented alongside the ones that worked — most of the signal turned out
+> to be in the failures.
 
 ![Leaderboard progression](figures/fig1_leaderboard_progression.png)
 

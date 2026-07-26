@@ -112,8 +112,8 @@ ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=9.5, label
 
 style_axes(ax, "Public leaderboard maCADD  (lower is better)", "Submission")
 ax.set_xticks(range(1, 13))
-titles(ax, "Six days of de-poisoning: 169.4 -> 143.7 on the public leaderboard",
-       "Each point is one Kaggle submission; the staircase tracks the best score so far.")
+titles(ax, "Twelve submissions, six days: 169.4 -> 143.7 on the public leaderboard",
+       "The final phase of the entry. Each point is one submission; the staircase tracks the best score so far.")
 ax.set_ylim(139, 174)
 fig.tight_layout()
 fig.savefig(os.path.join(OUT, "fig1_leaderboard_progression.png"), dpi=200)
