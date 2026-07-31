@@ -17,7 +17,7 @@ import numpy as np
 
 
 ns = {}
-exec(open(HERE + r"\compare_labeled.py").read().split("for lab, name in")[0], ns)
+exec(open(HERE + r"/compare_labeled.py").read().split("for lab, name in")[0], ns)
 labels_str, sample, new_conf, key = ns["labels_str"], ns["sample"], ns["new_conf"], ns["key"]
 
 conf = new_conf["run_F3"]
@@ -40,7 +40,7 @@ for lab in ["R", "P"]:
               f"frac_below_old={(drift<0).mean():.2f}")
 
 # full-population kept drift (all records, not only labeled)
-with open(HERE + r"\eval_dump_run_F3.json") as f:
+with open(HERE + r"/eval_dump_run_F3.json") as f:
     recs = json.load(f)["records"]
 kept = [(r["c_old"], r["c_new"]) for r in recs if r["c_new"] >= 0.2]
 kept = np.array(kept)

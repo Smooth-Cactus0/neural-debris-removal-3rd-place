@@ -13,7 +13,7 @@ import csv
 import sys
 
 
-sys.path.insert(0, HERE)
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from ensemble import load_all, match_conf, ALL_IDS
 
 SUBS = _os.environ.get("NDR_SUBS", _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "submissions"))
@@ -56,7 +56,7 @@ def build_f3boost(boost=1.15):
 DATA = _os.environ["NDR_DATA"]
 # exact row order (id, image_id) from the sample submission
 SAMPLE_ROWS = []
-with open(DATA + r"\sample_submission.csv", newline="") as f:
+with open(DATA + r"/sample_submission.csv", newline="") as f:
     r = csv.reader(f)
     next(r)
     for row in r:
@@ -82,5 +82,5 @@ def write_sub(path, sub, min_conf=0.2):
     print(f"wrote {path}: dets={n_det} empty={n_empty}")
 
 
-write_sub(SUBS + r"\submission_9_consensus_smart.csv", build_smart(0.35))
-write_sub(SUBS + r"\submission_10_consensus_f3boost.csv", build_f3boost(1.15))
+write_sub(SUBS + r"/submission_9_consensus_smart.csv", build_smart(0.35))
+write_sub(SUBS + r"/submission_10_consensus_f3boost.csv", build_f3boost(1.15))

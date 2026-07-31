@@ -23,7 +23,7 @@ labels_str = {
     70: "P", 71: "P",
 }
 
-with open(HERE + r"\label_sample.json") as f:
+with open(HERE + r"/label_sample.json") as f:
     sample = json.load(f)
 
 
@@ -33,7 +33,7 @@ def key(r):
 
 import glob as _g
 
-RUNS = sorted(p.split("eval_dump_")[1][:-5] for p in _g.glob(HERE + r"\eval_dump_run_*.json"))
+RUNS = sorted(p.split("eval_dump_")[1][:-5] for p in _g.glob(HERE + r"/eval_dump_run_*.json"))
 new_conf = {}
 for run in RUNS:
     with open(HERE + rf"\eval_dump_{run}.json") as f:

@@ -16,7 +16,7 @@ from pathlib import Path
 from tqdm import tqdm
 
 
-sys.path.insert(0, HERE)
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from ndr_common import *
 
 WEIGHTS = sys.argv[1]

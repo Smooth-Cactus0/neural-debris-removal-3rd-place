@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image
 
 
-sys.path.insert(0, HERE)
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from ndr_common import *
 from synth_streaks import render_streak
 from poison_heuristic import poison_likeness, classify
@@ -73,7 +73,7 @@ for img_id in [147, 232, 375, 428, 815, 864]:
         bb = render_streak(img, cx, cy, float(rng.uniform(0, 180)), length, amp, sigma=float(rng.uniform(1.0, 1.7)))
         if bb:
             boxes.append(bb)
-    tmp = HERE + r"\_tmp_eval.png"
+    tmp = HERE + r"/_tmp_eval.png"
     Image.fromarray(img).save(tmp)
     d_new = predict_dets(pred_new, tmp)
     d_old = predict_dets(pred_old, tmp)
@@ -113,7 +113,7 @@ for img_id in [15, 108, 200, 523, 610, 781]:
                               sigma=float(rngp.uniform(1.0, 1.7)), rng=rngp)
         if bb:
             boxes.append(bb)
-    tmp = HERE + r"\_tmp_eval_p.png"
+    tmp = HERE + r"/_tmp_eval_p.png"
     Image.fromarray(img).save(tmp)
     d_new = predict_dets(pred_new, tmp)
     d_old = predict_dets(pred_old, tmp)
@@ -206,7 +206,7 @@ for ax, (c_old, c_new, cat, diag, tid, (x, y, w, h), _) in zip(axes.flat, drops)
     ax.axis("off")
 plt.suptitle("largest confidence drops (old -> new)")
 plt.tight_layout()
-grid_path = HERE + r"\eval_drops_" + Path(WEIGHTS).parent.name + ".png"
+grid_path = HERE + r"/eval_drops_" + Path(WEIGHTS).parent.name + ".png"
 plt.savefig(grid_path, dpi=100)
 print("saved drop grid:", grid_path)
 
@@ -220,7 +220,7 @@ dump = {
         for r in records
     ],
 }
-dump_path = HERE + r"\eval_dump_" + Path(WEIGHTS).parent.name + ".json"
+dump_path = HERE + r"/eval_dump_" + Path(WEIGHTS).parent.name + ".json"
 with open(dump_path, "w") as f:
     json.dump(dump, f)
 print("saved dump:", dump_path)

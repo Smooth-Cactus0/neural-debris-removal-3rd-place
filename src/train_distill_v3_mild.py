@@ -26,7 +26,7 @@ import torch.nn.functional as F
 from pathlib import Path
 
 
-sys.path.insert(0, HERE)
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from ndr_common import build_cfg, UNLEARN_DIR, POISONED_WEIGHTS
 from synth_streaks import render_streak
 from synth_poison import render_dotted, render_comet, extract_poison_patches, paste_patch

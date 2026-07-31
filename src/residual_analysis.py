@@ -16,7 +16,7 @@ import matplotlib.patches as mpatches
 
 
 DATA = _os.environ["NDR_DATA"]
-with open(HERE + r"\eval_dump_run_F3.json") as f:
+with open(HERE + r"/eval_dump_run_F3.json") as f:
     recs = json.load(f)["records"]
 
 # kept, short (possible poison residue), sorted by kept conf desc
@@ -39,5 +39,5 @@ for ax, r in zip(axes.flat, resid[:24]):
     ax.axis("off")
 plt.suptitle("F3: kept short detections (highest kept conf) - which are poison residue?")
 plt.tight_layout()
-plt.savefig(HERE + r"\f3_residual_short.png", dpi=100)
-print("saved", HERE + r"\f3_residual_short.png")
+plt.savefig(HERE + r"/f3_residual_short.png", dpi=100)
+print("saved", HERE + r"/f3_residual_short.png")

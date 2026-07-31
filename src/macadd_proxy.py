@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image
 
 
-sys.path.insert(0, HERE)
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from poison_heuristic import poison_likeness, classify
 
 DATA = _os.environ["NDR_DATA"]
@@ -134,7 +134,7 @@ def macadd(pred, clean_proxy, overlap_mode="iou0"):
 
 if __name__ == "__main__":
     SUBS = _os.environ.get("NDR_SUBS", _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "submissions"))
-    poisoned = load_sub(DATA + r"\sample_submission.csv")
+    poisoned = load_sub(DATA + r"/sample_submission.csv")
     print("building clean proxy...")
     proxy = build_clean_proxy(poisoned)
     npr = sum(len(v) for v in proxy.values())

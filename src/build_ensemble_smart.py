@@ -58,10 +58,10 @@ def agg(cs):
     return {"median": np.median, "mean": np.mean, "max": np.max}[AGG](a)
 
 
-poisoned = load(DATA + r"\sample_submission.csv")
+poisoned = load(DATA + r"/sample_submission.csv")
 voters = [load(p) for p in VOTERS]
 rows = []
-with open(DATA + r"\sample_submission.csv", newline="") as f:
+with open(DATA + r"/sample_submission.csv", newline="") as f:
     r = csv.reader(f); next(r)
     for row in r:
         rows.append((row[0], row[1]))

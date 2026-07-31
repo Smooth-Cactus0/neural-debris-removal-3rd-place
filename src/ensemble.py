@@ -16,7 +16,7 @@ import sys
 import numpy as np
 
 
-sys.path.insert(0, HERE)
+sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from macadd_proxy import load_sub, iou, THRESHOLDS
 
 DATA = _os.environ["NDR_DATA"]
@@ -36,7 +36,7 @@ ALL_IDS = [str(i) for i in range(2000)]
 
 def load_all():
     subs = {k: load_sub(os.path.join(SUBS, v[0])) for k, v in LB.items()}
-    poisoned = load_sub(DATA + r"\sample_submission.csv")
+    poisoned = load_sub(DATA + r"/sample_submission.csv")
     return subs, poisoned
 
 

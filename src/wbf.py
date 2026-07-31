@@ -51,9 +51,9 @@ def match_conf(dets, box):
     return best
 
 
-poisoned = load(DATA + r"\sample_submission.csv")
+poisoned = load(DATA + r"/sample_submission.csv")
 fleet = [load(p) for p in FLEET]
-rows = [(r[0], r[1]) for r in list(csv.reader(open(DATA + r"\sample_submission.csv")))[1:]]
+rows = [(r[0], r[1]) for r in list(csv.reader(open(DATA + r"/sample_submission.csv")))[1:]]
 
 n_det = n_empty = 0
 with open(OUT, "w", newline="") as f:

@@ -53,8 +53,14 @@ Synthetic streaks pasted into each training image (smooth = "real", beaded/comet
 * Full write-up: [WRITEUP.md]({REPO_URL}/blob/main/WRITEUP.md)
 * Method detail: [docs/METHOD.md]({REPO_URL}/blob/main/docs/METHOD.md)
 
-**Requirements:** GPU accelerator **on**, internet **on** (to build detectron2 and clone the
-code), competition data attached.
+**Requirements:** GPU accelerator **on** and set to **T4** (Settings → Accelerator →
+*GPU T4 x2*), internet **on** (to build detectron2 and clone the code), competition data
+attached.
+
+> Pick the **T4**, not the P100. Kaggle's P100 is compute capability sm_60 and the PyTorch in
+> the current Kaggle image supports sm_70 and above only, so on a P100 this notebook fails at
+> the first inference call with an `AcceleratorError`. The notebook metadata requests a T4,
+> but the setting in the sidebar is what actually decides.
 
 **Runtime:** roughly 1.5–2 h end to end on a T4 — detectron2 build ~6 min, training 1500
 iterations ~40–60 min, evaluation ~10 min, inference over the 2000 test images ~15 min.
