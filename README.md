@@ -227,20 +227,24 @@ before changing anything. That check is what made every later comparison trustwo
 the whole thing on the competition's own environment, where the data is already attached —
 fidelity check, training, unlearning verification, submission, and a comparison against the
 CSV that actually scored 143.95. Copy and edit, turn on the GPU (**T4**, not P100) and
-internet, and Run All: **34 min** measured, 27 of it training. Set `ITERS = 150` for an
+internet, and Run All: **~34 min** measured, ~25 of it training. Set `ITERS = 150` for an
 11-minute smoke run.
 
-That published run is the honest test of this repo, because it shares nothing with the
+Those published runs are the honest test of this repo, because they share nothing with the
 machine the solution was developed on — different GPU, PyTorch 2.10+cu128 instead of
-2.3.1+cu121, detectron2 built from source instead of a wheel:
+2.3.1+cu121, detectron2 built from source instead of a wheel. Three of them, each retraining
+from the provided checkpoint:
 
-| check | development run | Kaggle run |
+| check | development run | Kaggle runs (×3) |
 |---|---|---|
 | annotated poison still ≥ 0.05 | 0/20 | 0/20 |
 | held-out synthetic poison still ≥ 0.2 | 5/31 | 5/31 |
 | real streaks (diag ≥ 80) suppressed | 0/13 | 0/13 |
 | brand-new detections | 1 | 1 |
-| agreement with the 143.95 submission | — | 850/854 boxes at IoU ≥ 0.5, mean \|Δconf\| 0.005 |
+| agreement with the 143.95 submission | — | 847–850 of 854 boxes at IoU ≥ 0.5, mean \|Δconf\| 0.005–0.006 |
+
+The first four are identical every time; only the box count moves, because cuDNN kernel
+selection is not bit-deterministic and the model is retrained rather than reloaded.
 
 **Locally:** the competition data is **not** redistributed here. Download it from the
 competition page, then point `NDR_DATA` at it.

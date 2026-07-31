@@ -174,15 +174,17 @@ verification, submission, and a comparison against the CSV that scored 143.95:
 ### → [**NDR 2nd place solution reproduced**][nb]
 
 Copy and edit, turn on the GPU (**T4** — Kaggle's P100 is sm_60 and the current Kaggle
-PyTorch needs sm_70+) and internet, then Run All. Measured: **34 minutes**, 27 of it
+PyTorch needs sm_70+) and internet, then Run All. Measured: **~34 minutes**, ~25 of it
 training. `ITERS = 150` gives an 11-minute smoke run.
 
-That run is worth more than my own numbers, because it shares nothing with the machine this
-was developed on — different GPU, PyTorch 2.10+cu128 rather than 2.3.1+cu121, detectron2
-built from source rather than installed as a wheel. It lands on the same values: annotated
-poison 0/20 above 0.05, held-out synthetic poison 5/31, **0 of 13** definitely-real streaks
-suppressed (mean confidence drift −0.046), 1 brand-new detection, and a fresh submission
-matching the 143.95 file on **850 of 854** boxes at IoU ≥ 0.5 with mean |Δconfidence| 0.005.
+Those runs are worth more than my own numbers, because they share nothing with the machine
+this was developed on — different GPU, PyTorch 2.10+cu128 rather than 2.3.1+cu121, detectron2
+built from source rather than installed as a wheel. Three of them landed on the same values:
+annotated poison 0/20 above 0.05, held-out synthetic poison 5/31, **0 of 13** definitely-real
+streaks suppressed (mean confidence drift −0.046 to −0.048), 1 brand-new detection, and a
+fresh submission matching the 143.95 file on **847–850 of 854** boxes at IoU ≥ 0.5 with mean
+|Δconfidence| 0.005–0.006. Only that last figure varies at all — the model is retrained from
+the provided checkpoint each time and cuDNN kernel selection is not bit-deterministic.
 
 [nb]: https://www.kaggle.com/code/alexycactus/ndr-2nd-place-solution-reproduced
 
