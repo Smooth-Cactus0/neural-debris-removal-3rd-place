@@ -173,7 +173,7 @@ sweep and its negative result are in [LESSONS.md](LESSONS.md).
 Cluster detections across the fleet at IoU ≥ 0.5; emit one box per cluster as the
 confidence-weighted mean of its members' coordinates. Motivation: maCADD averages over IoU
 thresholds 0.2…0.9 weighted *by the threshold*, so localisation accuracy is worth real
-points. Submitted as 11; its score was not reported to us.
+points. Prepared as candidate 11 but never submitted, so it carries no leaderboard score.
 
 ## 5. Local evaluation
 

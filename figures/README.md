@@ -7,6 +7,7 @@ Every figure in the write-up, and how to regenerate it.
 | `fig1_leaderboard_progression.png/.svg` | all scored submissions, coloured by method family, with the best-so-far staircase | `scripts/make_charts.py` |
 | `fig2_score_vs_detections.png/.svg` | leaderboard score against detection count, per base model — the cost of being too generous or too aggressive | `scripts/make_charts.py` |
 | `fig3_proxy_vs_leaderboard.png/.svg` | the local 72-crop proxy per run, against the leaderboard — including where it could not resolve the top | `scripts/make_charts.py` |
+| `fig7_public_vs_private.png/.svg` | public against private leaderboard score per submission, with the mean ratio line — the split agreed on what worked | `scripts/make_charts.py` |
 | `fig4_poison_taxonomy.png` | what the poison looks like vs real streaks, all panels at one scale | `scripts/make_image_figures.py` |
 | `fig5_before_after.png` | confidence per detection, poisoned model → de-poisoned model | `scripts/make_image_figures.py` |
 | `fig6_synthetic_signal.png` | the synthetic streaks and synthetic poison used for training | `scripts/make_image_figures.py` |

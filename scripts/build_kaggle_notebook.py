@@ -9,17 +9,31 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "notebooks", "reproduce_2nd_place.ipynb")
 REPO_URL = "https://github.com/Smooth-Cactus0/neural-debris-removal-2nd-place"
+COMP_ID = "neural-debris-removal-in-streak-detection-models"
 
 cells = []
 
 
+def _lines(text):
+    """ipynb `source` is a list of lines that must KEEP their trailing newlines —
+    consumers (papermill, nbconvert, Kaggle) concatenate the list verbatim. Splitting
+    without keepends collapses the entire cell onto one line, which is a syntax error
+    for code cells and only shows up when something actually executes the notebook."""
+    return text.splitlines(keepends=True)
+
+
+def _cell_id():
+    return f"cell{len(cells):02d}"
+
+
 def md(text):
-    cells.append({"cell_type": "markdown", "metadata": {}, "source": text.strip().split("\n")})
+    cells.append({"cell_type": "markdown", "id": _cell_id(), "metadata": {},
+                  "source": _lines(text.strip())})
 
 
 def code(text):
-    cells.append({"cell_type": "code", "execution_count": None, "metadata": {},
-                  "outputs": [], "source": text.strip("\n").split("\n")})
+    cells.append({"cell_type": "code", "id": _cell_id(), "execution_count": None,
+                  "metadata": {}, "outputs": [], "source": _lines(text.strip("\n"))})
 
 
 # ----------------------------------------------------------------- intro
@@ -327,6 +341,17 @@ nb = {
         "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
         "language_info": {"name": "python", "version": "3.11"},
         "accelerator": "GPU",
+        # Kaggle reads this block on import / push. The T4 is requested explicitly
+        # because Kaggle's other GPU option, the P100, is compute capability sm_60 and
+        # the PyTorch in the current Kaggle image only supports sm_70 and above — on a
+        # P100 the notebook fails before training starts.
+        "kaggle": {
+            "accelerator": "nvidiaTeslaT4",
+            "dataSources": [{"sourceId": COMP_ID, "sourceType": "competition"}],
+            "isInternetEnabled": True,
+            "language": "python",
+            "sourceType": "notebook",
+        },
     },
     "nbformat": 4,
     "nbformat_minor": 5,

@@ -151,19 +151,30 @@ submission 9 came in at 143.66. Documented in
 
 ## Results
 
-| # | submission | method | Public LB |
-|---|---|---|---|
-| 1 | run C | distillation-pinned unlearning, hard suppression | 169.36 |
-| 2 | run D | + soft suppression target | 155.35 |
-| 3 | F2 | concept-level unlearning, strong | 159.75 |
-| 4 | **F3** | **concept-level unlearning, mild — best base model** | **146.13** |
-| 5 | F4 | + reinforced real-streak replay | 158.00 |
-| 6 | F3 ×1.15 | uniform confidence calibration | 143.95 |
-| 7 | F3 banded | length-banded boost (safe) | 145.67 |
-| 8 | F3 banded | length-banded boost (aggressive) | 148.52 |
-| 9 | **consensus** | **3-model consensus + clean-matched confidence** | **143.66** |
-| 10 | consensus | 3-model consensus + ×1.15 | 145.13 |
-| 11–12 | 6-model fleet | box fusion / consensus | not reported to us |
+| # | submission | method | Public LB | Private LB |
+|---|---|---|---|---|
+| 1 | run C | distillation-pinned unlearning, hard suppression | 169.36 | 230.93 |
+| 2 | run D | + soft suppression target | 155.35 | 218.82 |
+| 3 | F2 | concept-level unlearning, strong | 159.75 | 219.16 |
+| 4 | **F3** | **concept-level unlearning, mild — best base model** | **146.13** | 198.02 |
+| 5 | F4 | + reinforced real-streak replay | 158.00 | 213.63 |
+| 6 | F3 ×1.15 | uniform confidence calibration | 143.95 | 194.77 |
+| 7 | F3 banded | length-banded boost (safe) | 145.67 | 198.61 |
+| 8 | F3 banded | length-banded boost (aggressive) | 148.52 | 201.94 |
+| 9 | **consensus** | **3-model consensus + clean-matched confidence** | **143.66** | **187.65** |
+| 10 | consensus | 3-model consensus + ×1.15 | 145.13 | 191.23 |
+| 11–12 | 6-model fleet | box fusion / consensus — *built, never submitted* | — | — |
+
+![Public vs private leaderboard](figures/fig7_public_vs_private.png)
+
+Private scores run ~35% higher than public (mean ratio ×1.355) but in nearly the same order
+(Spearman ρ = 0.964), and submission 9 is best on both — the entry moved *up* a place when the
+private split was revealed, so the approach was not tuned to the public one.
+
+Worth noting: submissions 6 and 9 differ by 0.30 on the public split and by **7.12** on the
+private one. The per-detection clean-matched confidence generalised much better than the
+uniform multiplier, and the public split barely showed it — on public margin alone that gap
+looked like noise.
 
 Full per-run local metrics, the confidence sweep, and every submission:
 [`benchmarks/results.md`](benchmarks/results.md) ·

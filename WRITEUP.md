@@ -134,6 +134,17 @@ streak is *what the poisoned model said about it*. Keeping a candidate only if s
 de-poisoned models still detect it, then restoring the poisoned model's confidence on the
 confident ones and keeping the rest quiet, gave our best submission: **143.66**.
 
+This one is worth a second look now the private scores are out, because the public split
+almost hid it. Submission 9 (per-detection clean-matched confidence) beat submission 6
+(uniform ×1.15) by **0.30** points on public — noise, on the face of it — but by **7.12** on
+private, 187.65 against 194.77. The per-detection estimate generalised far better than the
+multiplier, and the split we could see barely registered the difference.
+
+![Public vs private](https://raw.githubusercontent.com/Smooth-Cactus0/neural-debris-removal-2nd-place/main/figures/fig7_public_vs_private.png)
+
+More broadly, private scores came in ~35% higher than public across the board (mean ratio
+×1.355) in nearly the same order (Spearman ρ = 0.964), with the same submission best on both.
+
 ## Honest negatives
 
 * **False-negative recovery does not work.** Our best model misses ~10 of 33 labelled real

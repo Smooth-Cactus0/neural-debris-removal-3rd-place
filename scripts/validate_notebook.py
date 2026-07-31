@@ -16,11 +16,22 @@ for i, c in enumerate(nb["cells"]):
     for key in ("cell_type", "source", "metadata"):
         if key not in c:
             fails.append(f"cell {i}: missing {key}")
+    if "id" not in c:
+        fails.append(f"cell {i}: missing id (nbformat >= 4.5 requires it)")
+    # Reconstruct the source EXACTLY as papermill/nbconvert/Kaggle do: plain
+    # concatenation. Joining with "\n" instead would hide missing trailing newlines,
+    # which collapse the cell onto one line and only fail at execution time.
+    joined = "".join(c["source"])
+    n_lines = len(c["source"])
+    if n_lines > 1 and joined.count("\n") < n_lines - 1:
+        fails.append(f"cell {i}: source lines are missing trailing newlines "
+                     f"({joined.count(chr(10))} newlines across {n_lines} entries) — "
+                     f"the cell would execute as a single line")
     if c["cell_type"] == "code":
         for key in ("outputs", "execution_count"):
             if key not in c:
                 fails.append(f"cell {i}: code cell missing {key}")
-        src = "\n".join(c["source"])
+        src = joined
         # IPython magics / shell escapes are not valid Python: check the rest
         py = "\n".join(ln for ln in src.split("\n")
                        if not ln.strip().startswith(("!", "%")))
@@ -35,7 +46,7 @@ defined, used = set(), []
 for i, c in enumerate(nb["cells"]):
     if c["cell_type"] != "code":
         continue
-    src = "\n".join(c["source"])
+    src = "".join(c["source"])
     for name in ("SRC", "OUTDIR", "DATA", "ITERS"):
         if f"{name} =" in src or f'"{name}"] =' in src:
             defined.add(name)

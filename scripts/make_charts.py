@@ -45,6 +45,10 @@ FAM = {
     "posthoc": ("Post-hoc calibration & ensembling", S3),
 }
 
+# private-leaderboard maCADD per submission, from the Kaggle API (see benchmarks/)
+PRIVATE = {1: 230.9269, 2: 218.8206, 3: 219.1646, 4: 198.0228, 5: 213.6260,
+           6: 194.7698, 7: 198.6057, 8: 201.9395, 9: 187.6500, 10: 191.2314}
+
 # submission -> (n, label, LB score or None, n_dets, family)
 SUBS = [
     (1, "C  distill, hard suppress", 169.3592, 1404, "targeted"),
@@ -99,10 +103,10 @@ for num, lab, lb, n, fam in scored:
     ax.annotate(f"{lb:.1f}", (num, lb), textcoords="offset points", xytext=(0, off),
                 ha="center", fontsize=9.5, color=INK, fontweight="bold")
 
-# submissions 11-12 have no score reported to us: shade the region rather than
-# drawing a marker at an invented y value
+# candidates 11-12 were built but never submitted, so they have no score at all:
+# shade the region rather than drawing a marker at an invented y value
 ax.axvspan(10.5, 12.5, color=GRID, alpha=0.55, zorder=0)
-ax.annotate("11-12\nsubmitted; scores\nnot reported here", (11.5, 158),
+ax.annotate("11-12\nbuilt, never\nsubmitted", (11.5, 158),
             ha="center", fontsize=9, color=MUTED, style="italic", linespacing=1.5)
 
 handles = [plt.Line2D([], [], marker="o", ls="", ms=9, color=c, mec=SURFACE, mew=1.5, label=t)
@@ -236,5 +240,48 @@ fig.savefig(os.path.join(OUT, "fig3_proxy_vs_leaderboard.png"), dpi=200)
 fig.savefig(os.path.join(OUT, "fig3_proxy_vs_leaderboard.svg"))
 plt.close(fig)
 
+# =====================================================================
+# Figure 7 - public vs private leaderboard (same metric, different split)
+# =====================================================================
+fig, ax = plt.subplots(figsize=(8.6, 6.2))
+pub = np.array([s[2] for s in SUBS if s[2] is not None])
+prv = np.array([PRIVATE[s[0]] for s in SUBS if s[2] is not None])
+nums = [s[0] for s in SUBS if s[2] is not None]
+fams = [s[4] for s in SUBS if s[2] is not None]
+
+# reference: the mean private/public ratio. Deviations below it did comparatively
+# better on the private split than the public one.
+ratio = float((prv / pub).mean())
+xs = np.array([pub.min() - 3, pub.max() + 3])
+ax.plot(xs, ratio * xs, "--", color=AXIS, lw=1.4, zorder=1)
+ax.annotate(f"mean ratio  x{ratio:.3f}", (xs[1], ratio * xs[1]), textcoords="offset points",
+            xytext=(-6, 8), ha="right", fontsize=9, color=MUTED, style="italic")
+
+NUDGE = {4: (10, -9), 7: (-10, 2), 6: (-10, -3), 9: (10, 2), 10: (10, -3)}
+for n, x, y, fam in zip(nums, pub, prv, fams):
+    ax.plot(x, y, "o", ms=11, color=FAM[fam][1], mec=SURFACE, mew=2, zorder=3)
+    dx, dy = NUDGE.get(n, (9, -3))
+    ax.annotate(str(n), (x, y), textcoords="offset points", xytext=(dx, dy),
+                ha="right" if dx < 0 else "left", fontsize=9.5, color=INK, fontweight="bold")
+
+ax.annotate("9 is best on both splits, and beats 6 by\n0.30 public but 7.12 private",
+            (pub[8], prv[8]), textcoords="offset points", xytext=(46, 16), ha="left",
+            fontsize=9, color=INK2, linespacing=1.5,
+            arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.9,
+                            connectionstyle="arc3,rad=-0.25"))
+
+handles = [plt.Line2D([], [], marker="o", ls="", ms=9, color=c, mec=SURFACE, mew=1.5, label=t)
+           for t, c in FAM.values()]
+ax.legend(handles=handles, loc="upper left", frameon=False, fontsize=9.5, labelcolor=INK2)
+style_axes(ax, "Private leaderboard maCADD  (lower is better)",
+           "Public leaderboard maCADD  (lower is better)")
+titles(ax, "Public and private splits agree on what worked",
+       f"Same metric, held-out split. Spearman rho = 0.964; every submission scored worse on "
+       f"private, by a near-constant factor.")
+fig.tight_layout()
+fig.savefig(os.path.join(OUT, "fig7_public_vs_private.png"), dpi=200)
+fig.savefig(os.path.join(OUT, "fig7_public_vs_private.svg"))
+plt.close(fig)
+
 print("wrote fig1_leaderboard_progression, fig2_score_vs_detections, "
-      "fig3_proxy_vs_leaderboard (png+svg) to", OUT)
+      "fig3_proxy_vs_leaderboard, fig7_public_vs_private (png+svg) to", OUT)

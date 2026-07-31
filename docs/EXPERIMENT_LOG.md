@@ -117,13 +117,16 @@ streaks, so their average undershoots). A weight-space model soup did not beat F
 The one interpretable gain: the 6-model consensus quiets residual-poison confidence more
 (0.51 vs 0.65).
 
-Final two submissions, differing only in box placement:
+Two candidates were prepared, differing only in box placement:
 
-* Submission 11 — consensus ≥4/6 + weighted box fusion (targets maCADD's high-IoU weighting)
-* Submission 12 — consensus ≥4/6 + single consensus box
+* Candidate 11 — consensus ≥4/6 + weighted box fusion (targets maCADD's high-IoU weighting)
+* Candidate 12 — consensus ≥4/6 + single consensus box
 
-Their scores were not reported back to us before this repo was written, so no claim is made
-about either.
+**Neither was ever submitted** — the competition closed with the day-5 submissions standing,
+so the entry's final position rests on submission 9. Both CSVs ship in `submissions/` for
+completeness, and they carry no score. (An earlier version of this repository described them
+as submitted with scores unreported; checking the submission history against the Kaggle API
+showed the last submissions on the account are 9 and 10.)
 
 ---
 

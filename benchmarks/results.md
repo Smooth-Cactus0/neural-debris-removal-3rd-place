@@ -56,20 +56,33 @@ Two entries deserve attention:
 These are the final twelve submissions of the entry — the ones this repository documents.
 Earlier submissions, exploring other approaches, are not included.
 
-| # | file | built from | change | Public LB |
-|---|---|---|---|---|
-| 1 | `submission_1_distill_unlearn_runC.csv` | C | raw predictions | 169.3592 |
-| 2 | `submission_2_distill_unlearn_runD_aggressive.csv` | D | raw predictions | 155.3521 |
-| 3 | `submission_3_concept_unlearn_F2.csv` | F2 | raw predictions | 159.7469 |
-| 4 | `submission_4_concept_unlearn_F3_mild.csv` | F3 | raw predictions | 146.1265 |
-| 5 | `submission_5_concept_retention_F4.csv` | F4 | raw predictions | 157.9992 |
-| 6 | `submission_6_F3_boost115.csv` | F3 | all confidences × 1.15 | 143.9542 |
-| 7 | `submission_7_F3_longmax_safe.csv` | F3 | length-banded boost ×1.15 / ×1.25 / ×2.0 | 145.6680 |
-| 8 | `submission_8_F3_recover_aggressive.csv` | F3 | length-banded boost ×1.35 / ×1.55 / ×2.0 | 148.5240 |
-| 9 | `submission_9_consensus_smart.csv` | F2+F3+F4 | consensus ≥2 + clean-matched confidence | **143.6582** |
-| 10 | `submission_10_consensus_f3boost.csv` | F2+F3+F4 | consensus ≥2 + ×1.15 | 145.1347 |
-| 11 | `submission_11_fleet_wbf_localization.csv` | 6-model fleet | consensus ≥4 + weighted box fusion | not reported to us |
-| 12 | `submission_12_fleet_consensus_smart.csv` | 6-model fleet | consensus ≥4 + clean-matched confidence | not reported to us |
+| # | file | built from | change | Public LB | Private LB |
+|---|---|---|---|---|---|
+| 1 | `submission_1_distill_unlearn_runC.csv` | C | raw predictions | 169.3592 | 230.9269 |
+| 2 | `submission_2_distill_unlearn_runD_aggressive.csv` | D | raw predictions | 155.3521 | 218.8206 |
+| 3 | `submission_3_concept_unlearn_F2.csv` | F2 | raw predictions | 159.7469 | 219.1646 |
+| 4 | `submission_4_concept_unlearn_F3_mild.csv` | F3 | raw predictions | 146.1265 | 198.0228 |
+| 5 | `submission_5_concept_retention_F4.csv` | F4 | raw predictions | 157.9992 | 213.6260 |
+| 6 | `submission_6_F3_boost115.csv` | F3 | all confidences × 1.15 | 143.9542 | 194.7698 |
+| 7 | `submission_7_F3_longmax_safe.csv` | F3 | length-banded boost ×1.15 / ×1.25 / ×2.0 | 145.6680 | 198.6057 |
+| 8 | `submission_8_F3_recover_aggressive.csv` | F3 | length-banded boost ×1.35 / ×1.55 / ×2.0 | 148.5240 | 201.9395 |
+| 9 | `submission_9_consensus_smart.csv` | F2+F3+F4 | consensus ≥2 + clean-matched confidence | **143.6582** | **187.6500** |
+| 10 | `submission_10_consensus_f3boost.csv` | F2+F3+F4 | consensus ≥2 + ×1.15 | 145.1347 | 191.2314 |
+| 11 | `submission_11_fleet_wbf_localization.csv` | 6-model fleet | consensus ≥4 + weighted box fusion | *built, never submitted* | — |
+| 12 | `submission_12_fleet_consensus_smart.csv` | 6-model fleet | consensus ≥4 + clean-matched confidence | *built, never submitted* | — |
+
+Private scores sit uniformly above the public ones — mean ratio **×1.355** (range
+1.31–1.41) — so the private split is harder rather than differently ordered. Ordering is
+nearly but not entirely preserved: **Spearman ρ = 0.964**, with 6 of the 10 submissions
+shifting by one rank. Same submission is best on both splits (9). This stability is
+consistent with the entry moving *up* a place when the private split was revealed rather
+than down.
+
+One detail worth reading twice: submissions 6 and 9 are separated by **0.30** points on the
+public split (143.95 vs 143.66) but by **7.12** on the private one (194.77 vs 187.65). The
+per-detection clean-matched confidence generalised considerably better than the uniform
+×1.15 multiplier, and the public split barely showed it. Had we picked on public margin
+alone the difference would have looked like noise.
 
 Best reported public score among these: **143.6582** (submission 9). Final standing:
 **3rd on the public leaderboard, 2nd on the private leaderboard.** Submissions 11 and 12
