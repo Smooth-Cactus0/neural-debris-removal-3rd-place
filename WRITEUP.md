@@ -156,8 +156,17 @@ confident ones and keeping the rest quiet, gave our best submission: **143.66**.
 
 ## Reproducing
 
-Everything is in the repo, with paths via `NDR_DATA` / `NDR_OUT` and no data redistributed.
-The best single model trains in ~12 minutes on an A6000 (~2.5 h on a laptop A2000):
+There is a **Kaggle notebook that reproduces this end to end** — fidelity check, training,
+unlearning verification, submission, and a comparison against the CSV that scored 143.95 —
+on the competition environment with the data already attached:
+[`notebooks/reproduce_2nd_place.ipynb`][nb]. Turn on the GPU and internet and Run All
+(~1.5–2 h; `ITERS = 150` gives a ~10 minute smoke run).
+
+[nb]: https://github.com/Smooth-Cactus0/neural-debris-removal-2nd-place/blob/main/notebooks/reproduce_2nd_place.ipynb
+
+Locally, everything is in the repo with paths via `NDR_DATA` / `NDR_OUT` and no data
+redistributed. The best single model trains in ~12 minutes on an A6000 (~2.5 h on a laptop
+A2000):
 
 ```bash
 python src/train_distill_v3_mild.py "$NDR_OUT/F3" 1.5e-3 1500 2.5 0.03

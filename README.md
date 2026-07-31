@@ -210,8 +210,14 @@ before changing anything. That check is what made every later comparison trustwo
 
 ## Reproducing
 
-The competition data is **not** redistributed here. Download it from the competition
-page, then point `NDR_DATA` at it.
+**On Kaggle (easiest):** [`notebooks/reproduce_2nd_place.ipynb`](notebooks/reproduce_2nd_place.ipynb)
+runs the whole thing on the competition's own environment, where the data is already
+attached — fidelity check, training, unlearning verification, submission, and a comparison
+against the CSV that actually scored 143.95. Import it into a competition notebook, turn on
+the GPU and internet, and Run All (~1.5–2 h; set `ITERS = 150` for a ~10 min smoke run).
+
+**Locally:** the competition data is **not** redistributed here. Download it from the
+competition page, then point `NDR_DATA` at it.
 
 ```bash
 # environment (Windows or Linux, CUDA 12.1 wheels)
