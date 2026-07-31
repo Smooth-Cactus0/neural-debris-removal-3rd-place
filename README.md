@@ -227,7 +227,7 @@ before changing anything. That check is what made every later comparison trustwo
 the whole thing on the competition's own environment, where the data is already attached —
 fidelity check, training, unlearning verification, submission, and a comparison against the
 CSV that actually scored 143.95. Copy and edit, turn on the GPU (**T4**, not P100) and
-internet, and Run All: **33 min** measured, 24.5 of it training. Set `ITERS = 150` for an
+internet, and Run All: **34 min** measured, 27 of it training. Set `ITERS = 150` for an
 11-minute smoke run.
 
 That published run is the honest test of this repo, because it shares nothing with the
@@ -240,7 +240,7 @@ machine the solution was developed on — different GPU, PyTorch 2.10+cu128 inst
 | held-out synthetic poison still ≥ 0.2 | 5/31 | 5/31 |
 | real streaks (diag ≥ 80) suppressed | 0/13 | 0/13 |
 | brand-new detections | 1 | 1 |
-| agreement with the 143.95 submission | — | 849/854 boxes at IoU ≥ 0.5, mean \|Δconf\| 0.005 |
+| agreement with the 143.95 submission | — | 850/854 boxes at IoU ≥ 0.5, mean \|Δconf\| 0.005 |
 
 **Locally:** the competition data is **not** redistributed here. Download it from the
 competition page, then point `NDR_DATA` at it.

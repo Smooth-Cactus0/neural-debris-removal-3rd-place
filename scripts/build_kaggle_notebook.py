@@ -62,10 +62,11 @@ attached.
 > the first inference call with an `AcceleratorError`. The notebook metadata requests a T4,
 > but the setting in the sidebar is what actually decides.
 
-**Runtime:** **33 min** end to end on a T4, measured — 24.5 min of that is the 1500 training
-iterations, and the remaining ~9 min covers the detectron2 build, the fidelity check, the
-evaluation battery and inference over the test set. Set `ITERS = 150` in the training cell
-for an 11-minute smoke run that exercises every step without training to convergence.
+**Runtime:** **~34 min** end to end on a T4, measured over two runs (33.2 and 34.4 min) —
+about 25 min of that is the 1500 training iterations, and the remaining ~8 min covers the
+detectron2 build, the fidelity check, the evaluation battery and inference over the test set.
+Set `ITERS = 150` in the training cell for an 11-minute smoke run that exercises every step
+without training to convergence.
 """)
 
 # ----------------------------------------------------------------- env
@@ -201,7 +202,7 @@ small — that is the signal that behaviour elsewhere is being held in place.
 """)
 
 code('''
-ITERS = 1500          # 150 for an 11 min smoke run; 1500 for the real thing (24.5 min on a T4)
+ITERS = 1500          # 150 for an 11 min smoke run; 1500 for the real thing (~25 min on a T4)
 t = time.time()
 
 !python {SRC}/train_distill_v3_mild.py {OUTDIR}/F3 1.5e-3 {ITERS} 2.5 0.03
@@ -269,9 +270,9 @@ Agreement will be close but not exact: cuDNN kernel selection is not bit-determi
 a retrained model differs slightly. What matters is that the detection sets and confidences
 line up — a large divergence would mean something in the environment differs materially.
 
-A T4 run of this notebook matched **849 of 854** boxes at IoU ≥ 0.5 with mean
-|Δconfidence| **0.005**, having retrained from scratch under a different PyTorch and CUDA
-version than the submission was made with.
+Two T4 runs of this notebook matched **849** and **850 of 854** boxes at IoU ≥ 0.5, both with
+mean |Δconfidence| **0.005**, having retrained from scratch under a different PyTorch and
+CUDA version than the submission was made with.
 """)
 
 code('''
