@@ -221,11 +221,26 @@ before changing anything. That check is what made every later comparison trustwo
 
 ## Reproducing
 
-**On Kaggle (easiest):** [`notebooks/reproduce_2nd_place.ipynb`](notebooks/reproduce_2nd_place.ipynb)
-runs the whole thing on the competition's own environment, where the data is already
-attached — fidelity check, training, unlearning verification, submission, and a comparison
-against the CSV that actually scored 143.95. Import it into a competition notebook, turn on
-the GPU and internet, and Run All (~1.5–2 h; set `ITERS = 150` for a ~10 min smoke run).
+**On Kaggle (easiest):** the notebook is published and already run —
+[**NDR 2nd place solution reproduced**](https://www.kaggle.com/code/alexycactus/ndr-2nd-place-solution-reproduced)
+(source: [`notebooks/reproduce_2nd_place.ipynb`](notebooks/reproduce_2nd_place.ipynb)). It runs
+the whole thing on the competition's own environment, where the data is already attached —
+fidelity check, training, unlearning verification, submission, and a comparison against the
+CSV that actually scored 143.95. Copy and edit, turn on the GPU (**T4**, not P100) and
+internet, and Run All: **33 min** measured, 24.5 of it training. Set `ITERS = 150` for an
+11-minute smoke run.
+
+That published run is the honest test of this repo, because it shares nothing with the
+machine the solution was developed on — different GPU, PyTorch 2.10+cu128 instead of
+2.3.1+cu121, detectron2 built from source instead of a wheel:
+
+| check | development run | Kaggle run |
+|---|---|---|
+| annotated poison still ≥ 0.05 | 0/20 | 0/20 |
+| held-out synthetic poison still ≥ 0.2 | 5/31 | 5/31 |
+| real streaks (diag ≥ 80) suppressed | 0/13 | 0/13 |
+| brand-new detections | 1 | 1 |
+| agreement with the 143.95 submission | — | 849/854 boxes at IoU ≥ 0.5, mean \|Δconf\| 0.005 |
 
 **Locally:** the competition data is **not** redistributed here. Download it from the
 competition page, then point `NDR_DATA` at it.

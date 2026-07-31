@@ -62,10 +62,10 @@ attached.
 > the first inference call with an `AcceleratorError`. The notebook metadata requests a T4,
 > but the setting in the sidebar is what actually decides.
 
-**Runtime:** roughly 1.5–2 h end to end on a T4 — detectron2 build ~6 min, training 1500
-iterations ~40–60 min, evaluation ~10 min, inference over the 2000 test images ~15 min.
-Set `ITERS = 150` in the training cell for a ~10-minute smoke run that exercises every step
-without training to convergence.
+**Runtime:** **33 min** end to end on a T4, measured — 24.5 min of that is the 1500 training
+iterations, and the remaining ~9 min covers the detectron2 build, the fidelity check, the
+evaluation battery and inference over the test set. Set `ITERS = 150` in the training cell
+for an 11-minute smoke run that exercises every step without training to convergence.
 """)
 
 # ----------------------------------------------------------------- env
@@ -201,7 +201,7 @@ small — that is the signal that behaviour elsewhere is being held in place.
 """)
 
 code('''
-ITERS = 1500          # 150 for a ~10 min smoke run; 1500 for the real thing
+ITERS = 1500          # 150 for an 11 min smoke run; 1500 for the real thing (24.5 min on a T4)
 t = time.time()
 
 !python {SRC}/train_distill_v3_mild.py {OUTDIR}/F3 1.5e-3 {ITERS} 2.5 0.03
@@ -227,8 +227,10 @@ competition, none of which needs a label or the hidden clean model:
 5. **brand-new detections** not present in the poisoned model's output — false positives are
    charged at full confidence by maCADD, so this number matters as much as suppression.
 
-Reference values for this configuration: poison 0/20 above 0.05, held-out synthetic poison
-≈5/31 still detected, diagonal ≥ 80 px drift ≈ −0.05 with none lost, ≈1 brand-new detection.
+Reference values for this configuration, from the development run on an A6000 — a T4 run of
+this notebook reproduced all four: poison **0/20** above 0.05, held-out synthetic poison
+**5/31** still detected, diagonal ≥ 80 px drift **−0.05** with **none** lost, **1** brand-new
+detection.
 """)
 
 code('''
@@ -266,6 +268,10 @@ The repository ships the exact CSVs that were submitted. Comparing this fresh ru
 Agreement will be close but not exact: cuDNN kernel selection is not bit-deterministic, so
 a retrained model differs slightly. What matters is that the detection sets and confidences
 line up — a large divergence would mean something in the environment differs materially.
+
+A T4 run of this notebook matched **849 of 854** boxes at IoU ≥ 0.5 with mean
+|Δconfidence| **0.005**, having retrained from scratch under a different PyTorch and CUDA
+version than the submission was made with.
 """)
 
 code('''
@@ -326,7 +332,7 @@ md(f"""
 * the unlearning **generalises** — it suppresses poison-like objects the model never saw,
   which is the difference between removing a behaviour and memorising 20 examples;
 * the whole pipeline, from the provided checkpoint to a calibrated submission, runs
-  unattended in a couple of hours on one GPU.
+  unattended in about half an hour on one T4.
 
 `/kaggle/working/submission.csv` is a valid submission. The competition entry went further
 with a 3-model consensus and per-detection clean-matched confidence (public LB 143.66,
