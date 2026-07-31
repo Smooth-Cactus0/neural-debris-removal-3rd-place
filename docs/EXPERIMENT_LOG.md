@@ -138,7 +138,10 @@ about either.
 | 5 | 143.66 | consensus + per-detection clean-matched confidence |
 | 6 | 143.66 | — (fleet ensemble was a null result) |
 
-Public leaderboard: **3rd**. The plateau from day 3 onward is real: poison suppression,
-confidence calibration and set-cleaning were all close to exhausted, and breaking below
-~143 would most likely need a genuinely different detector rather than more variants of
-this recipe.
+Final standing: **3rd on the public leaderboard, 2nd on the private leaderboard** — the
+private split moved the entry up one place, which suggests the approach was not overfitted
+to the public split.
+
+The plateau from day 3 onward is real, though: poison suppression, confidence calibration
+and set-cleaning were all close to exhausted, and breaking below ~143 would most likely
+need a genuinely different detector rather than more variants of this recipe.

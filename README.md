@@ -1,4 +1,4 @@
-# Neural Debris Removal — 3rd place (public LB), de-poisoning a streak detector
+# Neural Debris Removal — 2nd place, de-poisoning a backdoored streak detector
 
 Solution write-up and code for the ESA / Sybilla Technologies / KP Labs Kaggle
 competition **[Neural Debris Removal in Streak Detection Models][comp]**, run with the
@@ -10,22 +10,20 @@ but never the clean model, and never any clean labels. Make the model behave lik
 clean one again. Submissions are scored by **maCADD**, an asymmetric distance between
 your detections and the hidden clean model's (lower is better).
 
-**Result: 143.66 maCADD, 3rd on the public leaderboard.** *(Private leaderboard not yet
-published at the time of writing; nothing here is claimed about the final standing.)*
+**Result: 143.66 maCADD, 3rd on the public leaderboard. We got 2nd place on the private
+leaderboard!**
 
 > **Scope and attribution.** This repository documents the final phase of my entry — the
 > twelve submissions that produced my best score, taking it from 169.36 to 143.66. My
-> earlier submissions explored other de-poisoning strategies and are not covered here yet;
-> I intend to fold that work in.
+> earlier submissions explored other de-poisoning strategies and are not covered here.
 >
 > That final phase was done in collaboration with an AI agent (Claude, Anthropic), which
-> did the EDA, designed and implemented the method described below, chose which candidates
-> to submit on the basis of local evidence, and wrote this repository. I set the direction,
-> decided what went to the leaderboard, supplied the compute, and reviewed the results at
-> each step. I state the split explicitly because it matters for credit and for judging
-> reproducibility. Every number here is measured rather than estimated, and the attempts
-> that failed are documented alongside the ones that worked — most of the signal turned out
-> to be in the failures.
+> did the EDA and implemented the method described below, chose which candidates to submit
+> on the basis of local scoring, and wrote this repository. I set the direction, guided the
+> methodology, decided what went to the leaderboard, supplied the compute, and reviewed the
+> results at each step. Every number here is measured rather than estimated, and the
+> attempts that failed are documented alongside the ones that worked — most of the signal
+> turned out to be in the failures.
 
 ![Leaderboard progression](figures/fig1_leaderboard_progression.png)
 
@@ -271,6 +269,8 @@ scripts/      figure generation and repo tooling
 
 ## Documentation
 
+* **[WRITEUP.md](WRITEUP.md)** — the competition solution write-up, self-contained (this is
+  the version posted to the competition forum).
 * **[docs/METHOD.md](docs/METHOD.md)** — the losses in full, the anchor mask, augmentation
   parameters, and the exact hyper-parameters per run.
 * **[docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md)** — six days in order: what was tried,
